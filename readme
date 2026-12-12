@@ -1,1 +1,91 @@
 
+Exercices d'entraînement – Web-Technologien (DOM et Node.js)
+Même niveau que l'Aufgabe 5 (DOM, 30 pts) et l'Aufgabe 6 (Node.js, 27 pts) de l'examen. Temps conseillé : 30 à 40 minutes par exercice, sans aide extérieure. Ne regarde les corrigés (loesungen.zip) qu'à la fin.
+
+Pour tous les exercices, le code déjà présent ne doit pas être modifié. Tu écris seulement là où il y a // TODO: Ihre Lösung hier.
+
+Übung 1 – Bücherregal (DOM, 30 points)
+Dossier : u1-buecher/ (buecher.html, buecher.js, style.css). Le fichier buecher.js contient le tableau books. Chaque livre a un titel et un objet details (clé = nom de l'info, valeur = tableau de textes).
+
+Afficher la liste des livres (12 pts) Ajoute tous les livres du tableau books dans la section avec l'ID books-box, sous forme de liste non ordonnée (ul / li). Chaque li affiche le titre.
+
+Afficher les détails d'un livre (18 pts)
+
+Quand on clique sur un livre, affiche ses détails dans le div avec l'ID details, sous forme de liste de définitions (dl) : la clé dans un dt, les valeurs séparées par une virgule dans un dd.
+Un clic sur un autre livre remplace les détails (pas d'empilement).
+Utilise la gestion d'événements et event.target.
+Utilise les fonctions fournies findBookByTitle, removeAllChildren et markAsSelected.
+Règles :
+
+DOM natif uniquement (pas de jQuery).
+Interdit : innerHTML et insertAdjacentHTML.
+Ta solution doit encore marcher si on ajoute ou retire des livres, ou des clés dans details.
+buecher.html et style.css ne doivent pas être modifiés.
+Übung 2 – Teamverzeichnis (DOM, 30 points)
+Dossier : u2-team/ (team.html, team.js, style.css). Le tableau departments contient des services, chacun avec une liste mitarbeitende (name, rolle, email).
+
+Afficher les services (10 pts) Ajoute tous les services dans la section#departments-box sous forme de ul. Chaque li affiche le nom et le nombre d'employés entre parenthèses, par ex. IT (3). Indice : le texte du li n'est plus égal au nom du service. Trouve un moyen de retrouver le service au clic (par ex. un attribut data-*).
+
+Afficher les employés (20 pts)
+
+Au clic sur un service, affiche dans le div#employees un tableau (table) avec un thead (colonnes : Name, Rolle, E-Mail) et un tbody (une ligne par employé).
+L'e-mail doit être un lien cliquable mailto: (élément a).
+Sous le tableau, ajoute un paragraphe : 3 Mitarbeitende in IT (adapté au service).
+Un nouveau clic remplace l'affichage. Mets le service cliqué en surbrillance avec markAsSelected.
+Utilise findDepartmentByName et removeAllChildren.
+Règles : les mêmes que pour l'Übung 1.
+
+Übung 3 – Rezeptsammlung (Node.js, 27 points)
+Dossier : u3-rezepte/. Avec le module http de Node.js (pas Express), crée une app qui affiche des recettes. Lancement : node server.js, puis ouvre http://localhost:4343
+
+server.js (10 pts)
+
+L'app démarre avec server.js et écoute sur le port 4343.
+GET /rezept?id=X affiche la page détail de la recette X. Si la recette X n'existe pas, on affiche la page d'accueil.
+Toute autre requête affiche la page d'accueil.
+Utilise la fonction fournie readQueryParameter et includes.
+models/data.js (7 pts)
+
+Définis un objet Rezept qui correspond au tableau rezepte et au diagramme UML suivant :
+
+Rezept
+id: string
+name: string
+kategorie: string
+zubereitungszeit: string
+anleitung: string
+Définis l'interface du module pour que server.js ait accès à toutes les recettes.
+
+views/start.js (5 pts) Génère dynamiquement la page d'accueil : un titre Unsere Rezepte et une liste non ordonnée. Chaque ligne affiche Kategorie: Name et un lien Rezept ansehen vers la page détail. Base-toi sur base.js.
+
+views/rezept.js (5 pts) Génère dynamiquement la page détail : nom (titre h1), catégorie, temps de préparation, instructions, et un lien de retour vers l'accueil. Base-toi sur base.js.
+
+Übung 4 – Veranstaltungskalender (Node.js, 27 points)
+Dossier : u4-events/. Même principe, avec une route en plus. Port : 4545.
+
+server.js (12 pts)
+
+GET /event?id=X affiche la page détail de l'événement X.
+GET /events?kategorie=K affiche la page d'accueil, mais seulement les événements de la catégorie K, avec le titre Kategorie: K.
+Si l'événement ou la catégorie n'existe pas, ou pour toute autre requête, on affiche tous les événements avec le titre Alle Veranstaltungen.
+Utilise readQueryParameter et includes.
+⚠️ Piège : réfléchis à l'ordre de tes tests ("/events".includes("/event") vaut true).
+models/data.js (7 pts)
+
+Définis un objet Veranstaltung (id, titel, datum, ort, kategorie, beschreibung, tous des strings) qui correspond au tableau veranstaltungen.
+L'interface du module doit proposer deux fonctions : getAll() (tous les événements) et getById(id) (un événement, ou undefined).
+views/start.js (4 pts) La fonction reçoit (veranstaltungen, ueberschrift). Chaque ligne affiche Datum: Titel – Ort, la catégorie comme lien vers /events?kategorie=… et un lien Details.
+
+views/event.js (4 pts) Page détail : titre, date, lieu, catégorie (lien vers le filtre), description, lien de retour.
+
+Compétences travaillées
+Compétence	Übung
+createElement, textContent, appendChild (sans innerHTML)	1, 2
+Boucle sur un tableau d'objets / Object.entries	1, 2
+Un seul écouteur de clic + event.target (délégation)	1, 2
+dl/dt/dd, table/thead/tbody, attribut data-*, lien a	1, 2
+Serveur http.createServer, listen, writeHead, end	3, 4
+Routage avec req.url, includes et paramètres de requête	3, 4
+Fonction constructeur selon un diagramme UML	3, 4
+Modules require / module.exports	3, 4
+Génération de HTML avec des template strings	3, 4
